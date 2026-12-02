@@ -2,6 +2,39 @@
 
 import { useEffect, useRef } from 'react';
 
+class Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+
+  constructor(w: number, h: number) {
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+    // Drifting velocity (slow and subtle)
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.radius = Math.random() * 1.5 + 0.5;
+  }
+
+  update(w: number, h: number) {
+    this.x += this.vx;
+    this.y += this.vy;
+
+    // Bounce off edges smoothly
+    if (this.x < 0 || this.x > w) this.vx *= -1;
+    if (this.y < 0 || this.y > h) this.vy *= -1;
+  }
+
+  draw(ctx: CanvasRenderingContext2D) {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(139, 92, 246, 0.4)'; // Soft violet glow
+    ctx.fill();
+  }
+}
+
 export default function AnimatedBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -22,39 +55,6 @@ export default function AnimatedBackground() {
       canvas.height = window.innerHeight;
       initParticles();
     };
-
-    class Particle {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      radius: number;
-
-      constructor(w: number, h: number) {
-        this.x = Math.random() * w;
-        this.y = Math.random() * h;
-        // Drifting velocity (slow and subtle)
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = (Math.random() - 0.5) * 0.4;
-        this.radius = Math.random() * 1.5 + 0.5;
-      }
-
-      update(w: number, h: number) {
-        this.x += this.vx;
-        this.y += this.vy;
-        
-        // Bounce off edges smoothly
-        if (this.x < 0 || this.x > w) this.vx *= -1;
-        if (this.y < 0 || this.y > h) this.vy *= -1;
-      }
-
-      draw(ctx: CanvasRenderingContext2D) {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(139, 92, 246, 0.4)'; // Soft violet glow
-        ctx.fill();
-      }
-    }
 
     const initParticles = () => {
       if (prefersReducedMotion) return;
@@ -113,7 +113,7 @@ export default function AnimatedBackground() {
   },[]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none -z-50 bg-[#0a0a0a]">
+    <div className="fixed inset-0 pointer-events-none -z-50 bg-background">
       {/* Soft CSS Mesh Gradients (renders even if motion is reduced) */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(76,29,149,0.12),transparent_50%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(30,58,138,0.12),transparent_50%)]" />

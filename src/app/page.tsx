@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { motion, Variants } from "framer-motion";
-// Added Linkedin and Github icons to the import
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faGithub,
+  faLeetcode,
+  faLinkedinIn,
+} from "@fortawesome/free-brands-svg-icons";
 import {
   ChevronDown,
   Download,
@@ -15,8 +20,6 @@ import {
   Mail,
   Phone,
   ExternalLink,
-  Linkedin,
-  Github,
 } from "lucide-react";
 import SplashScreen from "@/components/SplashScreen";
 import { resumeData } from "@/data/resume";
@@ -57,7 +60,7 @@ export default function Home() {
 
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white">
             {resumeData.basics.name}
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500 mt-2">
+            <span className="block text-transparent bg-clip-text bg-linear-to-r from-blue-400 via-indigo-400 to-purple-500 mt-2">
               {resumeData.basics.title}
             </span>
           </h1>
@@ -103,12 +106,16 @@ export default function Home() {
           {/* PROFILES & COMPETITIVE PROGRAMMING STATS */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {resumeData.basics.profiles.map((profile) => {
-              // Dynamically select the best icon for each platform
-              let Icon = ExternalLink;
-              if (profile.network === "LinkedIn") Icon = Linkedin;
-              if (profile.network === "Github") Icon = Github;
-              if (profile.network === "LeetCode") Icon = Code2;
-              if (profile.network === "Codeforces") Icon = Trophy;
+              // Select Lucide icons for platforms without a brand icon.
+              const Icon = ExternalLink;
+              const brandIcon =
+                profile.network === "LinkedIn"
+                  ? faLinkedinIn
+                  : profile.network === "Github"
+                    ? faGithub
+                    : profile.network === "LeetCode"
+                      ? faLeetcode
+                      : null;
 
               return (
                 <a
@@ -116,9 +123,25 @@ export default function Home() {
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/20 transition-all text-sm text-gray-300 backdrop-blur-sm"
+                  className="group flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/3 hover:bg-white/8 hover:border-white/20 transition-all text-sm text-gray-300 backdrop-blur-sm"
                 >
-                  <Icon className="w-4 h-4 group-hover:text-blue-400 transition-colors" />
+                  {profile.network === "Codeforces" ? (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="w-4 h-4 group-hover:text-blue-400 transition-colors"
+                      fill="currentColor"
+                    >
+                      <path d="M4.5 7.5C5.328 7.5 6 8.172 6 9v10.5c0 .828-.672 1.5-1.5 1.5h-3C.673 21 0 20.328 0 19.5V9c0-.828.673-1.5 1.5-1.5h3zm9-4.5c.828 0 1.5.672 1.5 1.5v15c0 .828-.672 1.5-1.5 1.5h-3c-.827 0-1.5-.672-1.5-1.5v-15c0-.828.673-1.5 1.5-1.5h3zm9 7.5c.828 0 1.5.672 1.5 1.5v7.5c0 .828-.672 1.5-1.5 1.5h-3c-.828 0-1.5-.672-1.5-1.5V12c0-.828.672-1.5 1.5-1.5h3z" />
+                    </svg>
+                  ) : brandIcon ? (
+                    <FontAwesomeIcon
+                      icon={brandIcon}
+                      className="w-4 h-4 group-hover:text-blue-400 transition-colors"
+                    />
+                  ) : (
+                    <Icon className="w-4 h-4 group-hover:text-blue-400 transition-colors" />
+                  )}
                   <span className="font-medium">{profile.network}</span>
                   {/* If there's a score/handle attached (like 1702), display it cleanly */}
                   {profile.label !== profile.network && (
@@ -149,17 +172,17 @@ export default function Home() {
           </h2>
         </div>
 
-        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
+        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-white/10 before:to-transparent">
           {resumeData.experience.map((exp, idx) => (
             <div
               key={idx}
               className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active"
             >
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-[#0a0a0a] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 text-blue-400">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-background shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 text-blue-400">
                 <div className="w-2.5 h-2.5 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
               </div>
 
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm hover:bg-white/[0.04] transition-all hover:border-white/20">
+              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-white/10 bg-white/2 backdrop-blur-sm hover:bg-white/4 transition-all hover:border-white/20">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
                   <div>
                     <h3 className="text-xl font-semibold text-white">
@@ -181,7 +204,7 @@ export default function Home() {
                       <span
                         dangerouslySetInnerHTML={{
                           __html: bullet.replace(
-                            /(\d+%?|\d+M\+|PyTest|Elasticsearch|Azure|Python|Scala|Spark|Agile|Scrum)/g,
+                            /(\b\w*\d\w*(?:%|\+)?|Azure Databricks|Azure Data Factory|Quantexa|PySpark|Azure|Python|Scala|Spark|SQL|Agile|Scrum)/g,
                             '<strong class="text-gray-200">$1</strong>',
                           ),
                         }}
@@ -213,7 +236,7 @@ export default function Home() {
           {resumeData.projects.map((project, idx) => (
             <div
               key={idx}
-              className="group p-6 rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent hover:border-purple-500/30 transition-all duration-300 flex flex-col h-full"
+              className="group p-6 rounded-2xl border border-white/10 bg-linear-to-b from-white/3 to-transparent hover:border-purple-500/30 transition-all duration-300 flex flex-col h-full"
             >
               <div className="flex justify-between items-start mb-4">
                 <div>
@@ -232,7 +255,7 @@ export default function Home() {
                 </a>
               </div>
 
-              <ul className="space-y-2 mb-6 flex-grow">
+              <ul className="space-y-2 mb-6 grow">
                 {project.bullets.map((bullet, i) => (
                   <li
                     key={i}
@@ -277,7 +300,7 @@ export default function Home() {
             {Object.entries(resumeData.skills).map(([category, skills]) => (
               <div
                 key={category}
-                className="p-5 rounded-xl border border-white/10 bg-white/[0.02]"
+                className="p-5 rounded-xl border border-white/10 bg-white/2"
               >
                 <h4 className="text-sm font-mono text-indigo-400 mb-3">
                   {category}
@@ -315,7 +338,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div className="p-6 rounded-2xl border border-white/10 bg-white/2">
             <h4 className="text-white font-semibold mb-4">Certifications</h4>
             <ul className="space-y-3">
               {resumeData.certifications.map((cert, i) => (
@@ -347,7 +370,7 @@ export default function Home() {
         {resumeData.education.map((edu, idx) => (
           <div
             key={idx}
-            className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-2xl border border-white/10 bg-white/[0.02]"
+            className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-2xl border border-white/10 bg-white/2"
           >
             <div>
               <h3 className="text-xl font-semibold text-white">{edu.degree}</h3>

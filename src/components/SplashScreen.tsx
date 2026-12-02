@@ -35,15 +35,15 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
             animate={{ rotate: 360 }}
             transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
           />
-          <span className="text-3xl font-light tracking-widest text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-purple-500">
+          <span className="text-3xl font-light tracking-widest text-transparent bg-clip-text bg-linear-to-br from-blue-400 to-purple-500">
             RG
           </span>
         </div>
         
         {/* Loading Bar */}
-        <div className="w-48 h-[2px] bg-gray-800 rounded-full overflow-hidden">
+        <div className="w-48 h-0.5 bg-gray-800 rounded-full overflow-hidden">
           <motion.div 
-            className="h-full bg-gradient-to-r from-blue-500 to-purple-500"
+            className="h-full bg-linear-to-r from-blue-500 to-purple-500"
             style={{ width: `${progress}%` }}
           />
         </div>
